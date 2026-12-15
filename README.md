@@ -1,6 +1,6 @@
 # presety
 
-tired of buying presets for every unique edit i want, so presety is it — edit your image, explore a curated library of presets, build your own presets, export `.cube` LUTs, and batch-process photos right in your browser.
+Edit your images, explore a curated library of presets, generate photo-calibrated looks, build your own presets, export `.cube` LUTs, and batch-process photos right in your browser.
 
 ## Before & After
 
