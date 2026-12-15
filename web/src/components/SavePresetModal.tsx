@@ -65,10 +65,10 @@ export function SavePresetModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-[24px] bg-[#1C1C1E] border border-white/10 p-6 shadow-2xl">
+      <div className="w-full max-w-md rounded-2xl bg-[#111114] border border-white/10 p-6 shadow-2xl">
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-xl bg-[#7D4AFA]/20 text-[#A78BFA] flex items-center justify-center">
+            <span className="w-8 h-8 rounded-lg bg-[#F59E0B]/15 text-[#F59E0B] flex items-center justify-center">
               <Sparkles className="w-4 h-4" />
             </span>
             <div>
@@ -101,7 +101,7 @@ export function SavePresetModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Kyoto Midnight, Warm Film 01"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#242424] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#7D4AFA]"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#161619] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-[#F59E0B]"
             />
           </div>
 
@@ -115,10 +115,10 @@ export function SavePresetModal({
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                     category === cat
-                      ? "bg-[#7D4AFA] text-white"
-                      : "bg-[#242424] text-zinc-400 hover:text-white"
+                      ? "bg-[#F59E0B] text-[#09090B] font-semibold"
+                      : "bg-[#161619] border border-white/[0.06] text-zinc-400 hover:text-white"
                   }`}
                 >
                   {cat}
@@ -159,7 +159,7 @@ export function SavePresetModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Best for golden hour portraits..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#242424] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#7D4AFA]"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#161619] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-[#F59E0B]"
             />
           </div>
 
@@ -167,13 +167,13 @@ export function SavePresetModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl bg-[#242424] text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer"
+              className="px-4 py-2.5 rounded-lg bg-[#161619] border border-white/[0.08] text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-[#EAEAEA] text-[#0F0F0F] text-xs font-bold hover:bg-white transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-lg bg-[#F59E0B] text-[#09090B] text-xs font-bold hover:bg-[#FBBF24] transition-colors cursor-pointer"
             >
               Save Preset
             </button>

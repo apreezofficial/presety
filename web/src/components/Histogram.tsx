@@ -25,20 +25,20 @@ export function Histogram({ data }: HistogramProps) {
   const height = 66;
 
   return (
-    <div className="rounded-2xl bg-[#242424] border border-white/[0.06] p-3">
+    <div className="rounded-xl bg-[#161619] border border-white/[0.06] p-3">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+        <span className="text-[10px] font-mono font-medium uppercase tracking-widest text-zinc-500">
           Histogram
         </span>
         <div className="flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-red-400/80" />
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80" />
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-400/80" />
+          <span className="w-1.5 h-1.5 rounded-full bg-red-500/80" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" />
+          <span className="w-1.5 h-1.5 rounded-full bg-blue-500/80" />
         </div>
       </div>
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="w-full h-[66px] rounded-xl bg-[#141414] overflow-hidden"
+        className="w-full h-[64px] rounded-lg bg-[#0B0B0D] overflow-hidden"
         preserveAspectRatio="none"
       >
         {/* Subtle tonal gridlines */}

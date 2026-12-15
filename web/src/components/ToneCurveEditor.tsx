@@ -109,7 +109,7 @@ export function ToneCurveEditor({ curve, onChange }: ToneCurveEditorProps) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1 bg-[#141414] p-1 rounded-xl">
+        <div className="flex items-center gap-1 bg-[#0E0E10] p-1 rounded-xl border border-white/[0.06]">
           {CHANNELS.map((c) => (
             <button
               key={c.key}
@@ -117,8 +117,8 @@ export function ToneCurveEditor({ curve, onChange }: ToneCurveEditorProps) {
               onClick={() => setChannel(c.key)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${
                 channel === c.key
-                  ? "bg-[#242424] text-white shadow-sm"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-[#222226] text-white shadow-sm"
+                  : "text-zinc-500 hover:text-zinc-200"
               }`}
             >
               <span
@@ -144,7 +144,7 @@ export function ToneCurveEditor({ curve, onChange }: ToneCurveEditorProps) {
         </button>
       </div>
 
-      <div className="rounded-2xl bg-[#141414] border border-white/[0.06] p-2.5">
+      <div className="rounded-xl bg-[#0B0B0D] border border-white/[0.06] p-2.5">
         <svg
           ref={svgRef}
           viewBox="0 0 200 200"
@@ -199,8 +199,8 @@ export function ToneCurveEditor({ curve, onChange }: ToneCurveEditorProps) {
               cx={p.x * 200}
               cy={(1 - p.y) * 200}
               r={draggingIdx === idx ? 6.5 : 5}
-              fill="#0F0F0F"
-              stroke={idx === draggingIdx ? "#7D4AFA" : activeColor}
+              fill="#09090B"
+              stroke={idx === draggingIdx ? "#F59E0B" : activeColor}
               strokeWidth="2.5"
               className="cursor-grab active:cursor-grabbing"
               onDoubleClick={(e) => {

@@ -115,7 +115,7 @@ export function CanvasStage({
 
   return (
     <div
-      className="flex-1 flex flex-col min-w-0 min-h-0 bg-[#0F0F0F] relative"
+      className="flex-1 flex flex-col min-w-0 min-h-0 bg-[#09090B] relative"
       onDragOver={(e) => {
         e.preventDefault();
         setDragOver(true);
@@ -139,9 +139,9 @@ export function CanvasStage({
 
       {/* Drag-and-drop overlay */}
       {dragOver && (
-        <div className="absolute inset-3 z-40 rounded-3xl border-2 border-dashed border-[#7D4AFA] bg-[#0F0F0F]/90 backdrop-blur-sm flex flex-col items-center justify-center gap-3 pointer-events-none">
-          <div className="w-14 h-14 rounded-2xl bg-[#7D4AFA]/20 flex items-center justify-center">
-            <Upload className="w-7 h-7 text-[#A78BFA]" />
+        <div className="absolute inset-3 z-40 rounded-2xl border-2 border-dashed border-[#F59E0B] bg-[#09090B]/90 backdrop-blur-sm flex flex-col items-center justify-center gap-3 pointer-events-none">
+          <div className="w-14 h-14 rounded-2xl bg-[#F59E0B]/15 flex items-center justify-center">
+            <Upload className="w-7 h-7 text-[#F59E0B]" />
           </div>
           <p className="text-lg font-semibold text-white">
             Drop images to open in Presety
@@ -154,13 +154,13 @@ export function CanvasStage({
 
       {/* Top floating stage toolbar */}
       {activePhoto && (
-        <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.06] bg-[#141414]/80 backdrop-blur-sm">
+        <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.07] bg-[#0E0E10]/90 backdrop-blur-sm">
           <div className="flex items-center gap-2 min-w-0">
             <span className="text-xs font-medium text-zinc-200 truncate max-w-[200px]">
               {activePhoto.name}
             </span>
             {renderDims && (
-              <span className="text-[11px] font-mono text-zinc-500 px-2 py-0.5 rounded-full bg-white/[0.05]">
+              <span className="text-[11px] font-mono text-zinc-500 px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06]">
                 {renderDims.w} × {renderDims.h}
               </span>
             )}
@@ -170,10 +170,10 @@ export function CanvasStage({
             <button
               type="button"
               onClick={() => setCompareMode((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 compareMode
-                  ? "bg-[#7D4AFA] text-white"
-                  : "bg-[#242424] text-zinc-300 hover:text-white hover:bg-[#2E2E2E]"
+                  ? "bg-[#F59E0B] text-[#09090B] font-semibold"
+                  : "bg-[#161619] border border-white/[0.07] text-zinc-300 hover:text-white hover:bg-[#1E1E22]"
               }`}
             >
               <Columns2 className="w-3.5 h-3.5" />
@@ -185,10 +185,10 @@ export function CanvasStage({
               onPointerDown={() => setPeekingOriginal(true)}
               onPointerUp={() => setPeekingOriginal(false)}
               onPointerLeave={() => setPeekingOriginal(false)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all select-none ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all select-none cursor-pointer ${
                 peekingOriginal
-                  ? "bg-[#EAEAEA] text-[#0F0F0F]"
-                  : "bg-[#242424] text-zinc-300 hover:text-white hover:bg-[#2E2E2E]"
+                  ? "bg-[#F4F4F5] text-[#09090B] font-semibold"
+                  : "bg-[#161619] border border-white/[0.07] text-zinc-300 hover:text-white hover:bg-[#1E1E22]"
               }`}
               title="Hold to view original"
             >
@@ -199,10 +199,10 @@ export function CanvasStage({
             <button
               type="button"
               onClick={() => setZoom100((z) => !z)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 zoom100
-                  ? "bg-[#2E2E2E] text-white ring-1 ring-[#7D4AFA]"
-                  : "bg-[#242424] text-zinc-300 hover:text-white hover:bg-[#2E2E2E]"
+                  ? "bg-[#1E1E22] text-white ring-1 ring-[#F59E0B]"
+                  : "bg-[#161619] border border-white/[0.07] text-zinc-300 hover:text-white hover:bg-[#1E1E22]"
               }`}
               title="Toggle fit / 100% zoom"
             >
@@ -216,34 +216,37 @@ export function CanvasStage({
       {/* Main Viewport */}
       <div className="flex-1 flex items-center justify-center p-5 overflow-auto relative min-h-0">
         {!activePhoto ? (
-          /* Accomplivo-inspired empty state with signature high-contrast #EAEAEA hero card */
+          /* Leica Darkroom viewfinder empty state */
           <div className="max-w-lg w-full space-y-4">
-            <div className="rounded-[24px] bg-[#EAEAEA] text-[#0F0F0F] p-7 shadow-2xl">
-              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-600 mb-2">
-                Local-First Photo Studio
-              </p>
-              <h1 className="text-3xl font-bold tracking-tight leading-tight mb-2">
+            <div className="rounded-2xl bg-[#111114] border border-white/[0.08] p-7 shadow-2xl relative overflow-hidden">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="w-2 h-2 rounded-full bg-[#E53935]" />
+                <p className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+                  Local Darkroom · 100% Private
+                </p>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white leading-tight mb-2">
                 Edit once. Build presets forever.
               </h1>
-              <p className="text-sm text-zinc-700 mb-6">
-                Drop one or more photos to explore 18 built-in film &amp;
-                cinematic looks, dial in HSL &amp; tone curves, and export
-                custom presets or <code className="font-mono">.cube</code> LUTs.
+              <p className="text-sm text-zinc-400 mb-6 leading-relaxed">
+                Drop your photos to generate photo-calibrated presets, grade
+                with HSL &amp; tone curves, and export full-res batches or{" "}
+                <code className="font-mono text-zinc-200">.cube</code> LUTs.
               </p>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full py-3.5 px-5 rounded-2xl bg-[#0F0F0F] text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="w-full py-3.5 px-5 rounded-xl bg-[#F59E0B] text-[#09090B] font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#FBBF24] transition-colors cursor-pointer"
               >
-                <ImagePlus className="w-4 h-4 text-[#A78BFA]" />
-                Choose Photos (Batch Supported)
+                <ImagePlus className="w-4 h-4" />
+                Open Photos (Batch Supported)
               </button>
             </div>
 
-            <div className="rounded-2xl bg-[#1C1C1E] border border-white/[0.06] p-4">
+            <div className="rounded-xl bg-[#111114] border border-white/[0.07] p-4">
               <div className="flex items-center gap-2 text-xs font-medium text-zinc-400 mb-3">
-                <Sparkles className="w-3.5 h-3.5 text-[#7D4AFA]" />
-                Or start immediately with a sample scene
+                <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
+                Or load a test frame
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {(
@@ -257,7 +260,7 @@ export function CanvasStage({
                     key={s.id}
                     type="button"
                     onClick={() => onLoadSample(s.id)}
-                    className="py-2.5 px-3 rounded-xl bg-[#242424] hover:bg-[#2E2E2E] text-xs font-medium text-zinc-200 transition-colors cursor-pointer"
+                    className="py-2.5 px-3 rounded-lg bg-[#161619] border border-white/[0.06] hover:border-white/20 hover:bg-[#1E1E22] text-xs font-medium text-zinc-200 transition-colors cursor-pointer"
                   >
                     {s.label}
                   </button>
@@ -314,15 +317,15 @@ export function CanvasStage({
                       e.pointerId
                     );
                   }}
-                  className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#EAEAEA] text-[#0F0F0F] shadow-xl flex items-center justify-center cursor-ew-resize ring-2 ring-[#7D4AFA]"
+                  className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#09090B] text-white shadow-xl flex items-center justify-center cursor-ew-resize ring-2 ring-[#F59E0B]"
                 >
                   <Columns2 className="w-4 h-4" />
                 </div>
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-[11px] font-medium text-white pointer-events-none">
-                  Before
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md text-[11px] font-mono text-zinc-200 pointer-events-none">
+                  BEFORE
                 </span>
-                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#7D4AFA]/90 backdrop-blur-md text-[11px] font-medium text-white pointer-events-none">
-                  After
+                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#F59E0B] text-[#09090B] text-[11px] font-mono font-bold pointer-events-none">
+                  AFTER
                 </span>
               </>
             )}
@@ -338,22 +341,22 @@ export function CanvasStage({
 
       {/* Bottom Batch Filmstrip */}
       {photos.length > 0 && (
-        <div className="border-t border-white/[0.06] bg-[#141414] px-4 py-2.5 flex items-center gap-3">
+        <div className="border-t border-white/[0.07] bg-[#0E0E10] px-4 py-2.5 flex items-center gap-3">
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="h-12 px-3 rounded-xl bg-[#242424] hover:bg-[#2E2E2E] text-zinc-200 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-12 px-3 rounded-lg bg-[#161619] border border-white/[0.07] hover:bg-[#1E1E22] text-zinc-200 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Add more photos for batch editing"
             >
-              <ImagePlus className="w-4 h-4 text-[#A78BFA]" />
+              <ImagePlus className="w-4 h-4 text-[#F59E0B]" />
               Add
             </button>
             {photos.length > 1 && (
               <button
                 type="button"
                 onClick={onApplyToAll}
-                className="h-12 px-3 rounded-xl bg-[#7D4AFA]/15 hover:bg-[#7D4AFA]/25 text-[#C4B5FD] border border-[#7D4AFA]/30 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="h-12 px-3 rounded-lg bg-[#F59E0B]/15 hover:bg-[#F59E0B]/25 text-[#FBBF24] border border-[#F59E0B]/30 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="Copy current adjustments & preset to all photos in batch"
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -369,10 +372,10 @@ export function CanvasStage({
                 <div
                   key={photo.id}
                   onClick={() => onSelectPhoto(photo.id)}
-                  className={`group relative h-12 w-16 shrink-0 rounded-xl overflow-hidden cursor-pointer transition-all ${
+                  className={`group relative h-12 w-16 shrink-0 rounded-lg overflow-hidden cursor-pointer transition-all ${
                     isActive
-                      ? "ring-2 ring-[#7D4AFA] scale-[1.03]"
-                      : "opacity-65 hover:opacity-100 ring-1 ring-white/10"
+                      ? "ring-2 ring-[#F59E0B] scale-[1.03]"
+                      : "opacity-60 hover:opacity-100 ring-1 ring-white/10"
                   }`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -96,10 +96,10 @@ export function AdjustmentPanel({
   };
 
   return (
-    <aside className="w-full lg:w-[320px] xl:w-[340px] shrink-0 bg-[#141414] border-l border-white/[0.06] flex flex-col min-h-0">
+    <aside className="w-full lg:w-[320px] xl:w-[340px] shrink-0 bg-[#0E0E10] border-l border-white/[0.07] flex flex-col min-h-0">
       {/* Header */}
-      <div className="px-4 py-3 border-b border-white/[0.06] flex items-center justify-between">
-        <span className="text-sm font-semibold text-white tracking-tight">
+      <div className="px-4 py-3 border-b border-white/[0.07] flex items-center justify-between">
+        <span className="text-xs font-mono uppercase tracking-widest text-zinc-300">
           Adjustments
         </span>
         <button
@@ -122,15 +122,15 @@ export function AdjustmentPanel({
         <Histogram data={histogram} />
 
         {/* Section tab selector */}
-        <div className="grid grid-cols-3 gap-1.5 bg-[#1C1C1E] p-1.5 rounded-2xl border border-white/[0.05]">
+        <div className="grid grid-cols-3 gap-1 bg-[#161619] p-1 rounded-xl border border-white/[0.06]">
           {TABS.map((t) => (
             <button
               key={t.key}
               type="button"
               onClick={() => setActiveTab(t.key)}
-              className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-medium transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 activeTab === t.key
-                  ? "bg-[#7D4AFA] text-white shadow-sm"
+                  ? "bg-[#F59E0B] text-[#09090B] font-semibold shadow-sm"
                   : "text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04]"
               }`}
             >
@@ -142,7 +142,7 @@ export function AdjustmentPanel({
 
         {/* Light */}
         {activeTab === "light" && (
-          <div className="rounded-2xl bg-[#242424] border border-white/[0.06] p-4 space-y-4">
+          <div className="rounded-xl bg-[#161619] border border-white/[0.06] p-4 space-y-4">
             <SliderControl
               label="Exposure"
               value={adjustments.exposure}
@@ -179,7 +179,7 @@ export function AdjustmentPanel({
         {/* Color + Split Toning + LUT */}
         {activeTab === "color" && (
           <div className="space-y-4">
-            <div className="rounded-2xl bg-[#242424] border border-white/[0.06] p-4 space-y-4">
+            <div className="rounded-xl bg-[#161619] border border-white/[0.06] p-4 space-y-4">
               <SliderControl
                 label="Temperature"
                 value={adjustments.temperature}
@@ -204,7 +204,7 @@ export function AdjustmentPanel({
               />
             </div>
 
-            <div className="rounded-2xl bg-[#242424] border border-white/[0.06] p-4 space-y-4">
+            <div className="rounded-xl bg-[#161619] border border-white/[0.06] p-4 space-y-4">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                 Split Toning
               </p>
@@ -249,7 +249,7 @@ export function AdjustmentPanel({
             </div>
 
             {adjustments.lut && (
-              <div className="rounded-2xl bg-[#242424] border border-[#7D4AFA]/40 p-4 space-y-3">
+              <div className="rounded-xl bg-[#161619] border border-[#F59E0B]/40 p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-xs font-semibold text-white">
@@ -284,7 +284,7 @@ export function AdjustmentPanel({
 
         {/* HSL */}
         {activeTab === "hsl" && (
-          <div className="rounded-2xl bg-[#242424] border border-white/[0.06] p-4 space-y-4">
+          <div className="rounded-xl bg-[#161619] border border-white/[0.06] p-4 space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-1.5">
               {HSL_CHANNELS.map((ch) => {
                 const isSelected = activeHsl === ch.key;
@@ -352,7 +352,7 @@ export function AdjustmentPanel({
 
         {/* Tone Curve */}
         {activeTab === "curve" && (
-          <div className="rounded-2xl bg-[#242424] border border-white/[0.06] p-4">
+          <div className="rounded-xl bg-[#161619] border border-white/[0.06] p-4">
             <ToneCurveEditor
               curve={adjustments.curve}
               onChange={(next) => setField("curve", next)}
@@ -362,7 +362,7 @@ export function AdjustmentPanel({
 
         {/* Effects */}
         {activeTab === "effects" && (
-          <div className="rounded-2xl bg-[#242424] border border-white/[0.06] p-4 space-y-4">
+          <div className="rounded-xl bg-[#161619] border border-white/[0.06] p-4 space-y-4">
             <SliderControl
               label="Dehaze"
               value={adjustments.dehaze}
@@ -407,7 +407,7 @@ export function AdjustmentPanel({
 
         {/* Transform / Crop */}
         {activeTab === "transform" && (
-          <div className="rounded-2xl bg-[#242424] border border-white/[0.06] p-4 space-y-5">
+          <div className="rounded-xl bg-[#161619] border border-white/[0.06] p-4 space-y-5">
             <div className="space-y-2">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                 Aspect Ratio
@@ -418,10 +418,10 @@ export function AdjustmentPanel({
                     key={ar.key}
                     type="button"
                     onClick={() => setField("aspectRatio", ar.key)}
-                    className={`py-2 rounded-xl text-xs font-medium transition-all cursor-pointer ${
+                    className={`py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                       adjustments.aspectRatio === ar.key
-                        ? "bg-[#EAEAEA] text-[#0F0F0F] font-semibold"
-                        : "bg-[#1A1A1A] text-zinc-300 hover:bg-[#2E2E2E]"
+                        ? "bg-[#F59E0B] text-[#09090B] font-semibold"
+                        : "bg-[#0E0E10] text-zinc-300 border border-white/[0.06] hover:bg-[#1E1E22]"
                     }`}
                   >
                     {ar.label}
@@ -443,7 +443,7 @@ export function AdjustmentPanel({
                       ((adjustments.rotate90 + 270) % 360) as 0 | 90 | 180 | 270
                     )
                   }
-                  className="py-2.5 rounded-xl bg-[#1A1A1A] hover:bg-[#2E2E2E] text-zinc-200 flex items-center justify-center cursor-pointer"
+                  className="py-2.5 rounded-lg bg-[#0E0E10] border border-white/[0.06] hover:bg-[#1E1E22] text-zinc-200 flex items-center justify-center cursor-pointer"
                   title="Rotate 90° Left"
                 >
                   <RotateCcw className="w-4 h-4" />
@@ -456,7 +456,7 @@ export function AdjustmentPanel({
                       ((adjustments.rotate90 + 90) % 360) as 0 | 90 | 180 | 270
                     )
                   }
-                  className="py-2.5 rounded-xl bg-[#1A1A1A] hover:bg-[#2E2E2E] text-zinc-200 flex items-center justify-center cursor-pointer"
+                  className="py-2.5 rounded-lg bg-[#0E0E10] border border-white/[0.06] hover:bg-[#1E1E22] text-zinc-200 flex items-center justify-center cursor-pointer"
                   title="Rotate 90° Right"
                 >
                   <RotateCw className="w-4 h-4" />
@@ -464,10 +464,10 @@ export function AdjustmentPanel({
                 <button
                   type="button"
                   onClick={() => setField("flipH", !adjustments.flipH)}
-                  className={`py-2.5 rounded-xl flex items-center justify-center cursor-pointer ${
+                  className={`py-2.5 rounded-lg flex items-center justify-center cursor-pointer ${
                     adjustments.flipH
-                      ? "bg-[#7D4AFA] text-white"
-                      : "bg-[#1A1A1A] hover:bg-[#2E2E2E] text-zinc-200"
+                      ? "bg-[#F59E0B] text-[#09090B]"
+                      : "bg-[#0E0E10] border border-white/[0.06] hover:bg-[#1E1E22] text-zinc-200"
                   }`}
                   title="Flip Horizontal"
                 >
@@ -476,10 +476,10 @@ export function AdjustmentPanel({
                 <button
                   type="button"
                   onClick={() => setField("flipV", !adjustments.flipV)}
-                  className={`py-2.5 rounded-xl flex items-center justify-center cursor-pointer ${
+                  className={`py-2.5 rounded-lg flex items-center justify-center cursor-pointer ${
                     adjustments.flipV
-                      ? "bg-[#7D4AFA] text-white"
-                      : "bg-[#1A1A1A] hover:bg-[#2E2E2E] text-zinc-200"
+                      ? "bg-[#F59E0B] text-[#09090B]"
+                      : "bg-[#0E0E10] border border-white/[0.06] hover:bg-[#1E1E22] text-zinc-200"
                   }`}
                   title="Flip Vertical"
                 >

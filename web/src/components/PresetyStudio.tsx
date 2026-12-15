@@ -469,19 +469,19 @@ export function PresetyStudio() {
   );
 
   return (
-    <div className="h-screen flex flex-col bg-[#0F0F0F] text-[#F4F4F5] overflow-hidden">
-      {/* Top Studio Bar */}
-      <header className="h-14 shrink-0 px-4 border-b border-white/[0.06] bg-[#0F0F0F] flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-[#7D4AFA] flex items-center justify-center shadow-[0_0_20px_rgba(125,74,250,0.4)]">
-            <Sparkles className="w-4 h-4 text-white" />
+    <div className="h-screen flex flex-col bg-[#09090B] text-[#F4F4F5] overflow-hidden">
+      {/* Top Darkroom Bar */}
+      <header className="h-14 shrink-0 px-4 border-b border-white/[0.07] bg-[#0E0E10] flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 rounded-full bg-[#E53935] flex items-center justify-center shadow-[0_0_16px_rgba(229,57,53,0.4)]">
+            <span className="w-2 h-2 rounded-full bg-white/90" />
           </div>
-          <div className="leading-none">
+          <div className="leading-none flex items-center gap-2">
             <span className="text-sm font-bold tracking-tight text-white">
               presety
             </span>
-            <span className="ml-2 text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#242424] text-zinc-400">
-              studio
+            <span className="text-[10px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#161619] border border-white/[0.07] text-zinc-400">
+              darkroom
             </span>
           </div>
         </div>
@@ -514,16 +514,16 @@ export function PresetyStudio() {
             type="button"
             disabled={!activePhoto}
             onClick={() => setSaveModalOpen(true)}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#242424] hover:bg-[#2E2E2E] text-xs font-semibold text-zinc-100 disabled:opacity-40 transition-colors cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#161619] border border-white/[0.08] hover:bg-[#1E1E22] text-xs font-semibold text-zinc-100 disabled:opacity-35 transition-colors cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
             Save Preset
           </button>
           <button
             type="button"
             disabled={!activePhoto}
             onClick={() => setExportModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#EAEAEA] hover:bg-white text-[#0F0F0F] text-xs font-bold disabled:opacity-40 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#F4F4F5] hover:bg-white text-[#09090B] text-xs font-bold disabled:opacity-35 transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             Export{photos.length > 1 ? ` (${photos.length})` : ""}
@@ -588,8 +588,8 @@ export function PresetyStudio() {
         </div>
       </div>
 
-      {/* Mobile Bottom Tab Bar (Accomplivo-style) */}
-      <nav className="lg:hidden shrink-0 h-14 border-t border-white/[0.06] bg-[#141414] grid grid-cols-3">
+      {/* Mobile Bottom Tab Bar */}
+      <nav className="lg:hidden shrink-0 h-14 border-t border-white/[0.07] bg-[#0E0E10] grid grid-cols-3">
         {(
           [
             { key: "presets", label: "Presets", icon: Sparkles },
@@ -602,7 +602,7 @@ export function PresetyStudio() {
             type="button"
             onClick={() => setMobilePane(key)}
             className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
-              mobilePane === key ? "text-[#7D4AFA]" : "text-zinc-500"
+              mobilePane === key ? "text-[#F59E0B]" : "text-zinc-500"
             }`}
           >
             <Icon className="w-4 h-4" />
@@ -635,7 +635,7 @@ export function PresetyStudio() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-18 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#EAEAEA] text-[#0F0F0F] text-xs font-semibold shadow-2xl">
+        <div className="fixed bottom-18 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#161619] border border-[#F59E0B]/40 text-zinc-100 text-xs font-medium shadow-2xl">
           {toast}
         </div>
       )}

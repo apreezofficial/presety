@@ -35,9 +35,9 @@ export function SliderControl({
           const zeroPct = ((0 - min) / (max - min)) * 100;
           const start = Math.min(zeroPct, pct);
           const end = Math.max(zeroPct, pct);
-          return `linear-gradient(to right, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.12) ${start}%, #7D4AFA ${start}%, #7D4AFA ${end}%, rgba(255,255,255,0.12) ${end}%, rgba(255,255,255,0.12) 100%)`;
+          return `linear-gradient(to right, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.12) ${start}%, #F59E0B ${start}%, #F59E0B ${end}%, rgba(255,255,255,0.12) ${end}%, rgba(255,255,255,0.12) 100%)`;
         })()
-      : `linear-gradient(to right, #7D4AFA 0%, #7D4AFA ${pct}%, rgba(255,255,255,0.12) ${pct}%, rgba(255,255,255,0.12) 100%)`;
+      : `linear-gradient(to right, #F59E0B 0%, #F59E0B ${pct}%, rgba(255,255,255,0.12) ${pct}%, rgba(255,255,255,0.12) 100%)`;
 
   return (
     <div className="space-y-1.5">
@@ -54,7 +54,7 @@ export function SliderControl({
         </button>
         <span
           className={`font-mono text-[11px] tabular-nums ${
-            isModified ? "text-[#A78BFA]" : "text-zinc-500"
+            isModified ? "text-[#FBBF24]" : "text-zinc-500"
           }`}
         >
           {value > 0 && min < 0 ? `+${value}` : value}

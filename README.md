@@ -34,4 +34,4 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## UI Attribution
 
-The visual design language—matte obsidian surfaces (`#0F0F0F`), elevated rounded cards (`#242424`), high-contrast light editorial accents (`#EAEAEA`), and electric violet highlights (`#7D4AFA`)—is inspired by [**accomplivo**](https://github.com/apreezofficial/accomplivo).
+The initial layout structure was inspired by [**accomplivo**](https://github.com/apreezofficial/accomplivo), evolved into a color-neutral **Leica Darkroom** theme (`#09090B` obsidian canvas, `#161619` machined graphite panels, `#E53935` optical red dot, and `#F59E0B` amber accents) so photos remain the undisputed hero during color grading.

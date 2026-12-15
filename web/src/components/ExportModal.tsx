@@ -141,7 +141,7 @@ export function ExportModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-[24px] bg-[#1C1C1E] border border-white/10 p-6 shadow-2xl space-y-5">
+      <div className="w-full max-w-md rounded-2xl bg-[#111114] border border-white/10 p-6 shadow-2xl space-y-5">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-base font-bold text-white">
@@ -170,10 +170,10 @@ export function ExportModal({
                 key={f.key}
                 type="button"
                 onClick={() => setFormat(f.key)}
-                className={`py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`py-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   format === f.key
-                    ? "bg-[#7D4AFA] text-white"
-                    : "bg-[#242424] text-zinc-300 hover:bg-[#2E2E2E]"
+                    ? "bg-[#F59E0B] text-[#09090B]"
+                    : "bg-[#161619] border border-white/[0.07] text-zinc-300 hover:bg-[#1E1E22]"
                 }`}
               >
                 {f.label}
@@ -183,7 +183,7 @@ export function ExportModal({
         </div>
 
         {format !== "image/png" && (
-          <div className="rounded-2xl bg-[#242424] p-3.5">
+          <div className="rounded-xl bg-[#161619] border border-white/[0.06] p-3.5">
             <SliderControl
               label="Quality"
               value={quality}
@@ -202,7 +202,7 @@ export function ExportModal({
             type="button"
             disabled={exporting}
             onClick={handleExportSingle}
-            className="w-full py-3 px-4 rounded-2xl bg-[#EAEAEA] text-[#0F0F0F] font-bold text-sm flex items-center justify-center gap-2 hover:bg-white disabled:opacity-50 transition-colors cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl bg-[#F4F4F5] text-[#09090B] font-bold text-sm flex items-center justify-center gap-2 hover:bg-white disabled:opacity-50 transition-colors cursor-pointer"
           >
             {exporting && !progress ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -217,7 +217,7 @@ export function ExportModal({
               type="button"
               disabled={exporting}
               onClick={handleExportBatchZip}
-              className="w-full py-3 px-4 rounded-2xl bg-[#7D4AFA] text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#6D38F5] disabled:opacity-50 transition-colors cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl bg-[#F59E0B] text-[#09090B] font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#FBBF24] disabled:opacity-50 transition-colors cursor-pointer"
             >
               {progress ? (
                 <>
@@ -240,7 +240,7 @@ export function ExportModal({
             <span className="text-xs font-medium text-zinc-300">
               Export Color Grade as 3D LUT
             </span>
-            <div className="flex items-center gap-1 bg-[#242424] p-0.5 rounded-lg">
+            <div className="flex items-center gap-1 bg-[#161619] border border-white/[0.06] p-0.5 rounded-lg">
               {([17, 33] as const).map((s) => (
                 <button
                   key={s}
@@ -248,7 +248,7 @@ export function ExportModal({
                   onClick={() => setLutSize(s)}
                   className={`px-2 py-0.5 rounded-md text-[11px] font-mono cursor-pointer ${
                     lutSize === s
-                      ? "bg-[#7D4AFA] text-white"
+                      ? "bg-[#F59E0B] text-[#09090B] font-bold"
                       : "text-zinc-400 hover:text-white"
                   }`}
                 >
@@ -260,9 +260,9 @@ export function ExportModal({
           <button
             type="button"
             onClick={handleExportCube}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#242424] hover:bg-[#2E2E2E] text-zinc-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full py-2.5 px-4 rounded-lg bg-[#161619] border border-white/[0.08] hover:bg-[#1E1E22] text-zinc-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
-            <FileBox className="w-3.5 h-3.5 text-[#A78BFA]" />
+            <FileBox className="w-3.5 h-3.5 text-[#F59E0B]" />
             Download .cube LUT (Lightroom / DaVinci / Premiere)
           </button>
         </div>
