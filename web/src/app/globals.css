@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #0f0f0f;
+  --bg-card: #1c1c1e;
+  --bg-elevated: #242424;
+  --bg-paper: #eaeaea;
+  --ink-paper: #0f0f0f;
+  --accent: #7d4afa;
+  --accent-soft: rgba(125, 74, 250, 0.18);
+  --foreground: #f4f4f5;
+  --muted: #9ca3af;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--foreground);
+  color-scheme: dark;
+  overflow-x: hidden;
+}
+
+/* Tactile custom sliders matching Accomplivo's clean aesthetic */
+input[type="range"].presety-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].presety-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #eaeaea;
+  border: 2px solid #7d4afa;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type="range"].presety-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+  background: #ffffff;
+}
+
+input[type="range"].presety-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #eaeaea;
+  border: 2px solid #7d4afa;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
