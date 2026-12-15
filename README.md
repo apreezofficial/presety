@@ -2,6 +2,12 @@
 
 tired of buying presets for every unique edit i want, so presety is it — edit your image, explore a curated library of presets, build your own presets, export `.cube` LUTs, and batch-process photos right in your browser.
 
+## Before & After
+
+| Before (Original) | After (Presety) |
+| :---: | :---: |
+| <img src="./assets/before.jpg" alt="Before editing with Presety" width="360" /> | <img src="./assets/after.jpg" alt="After editing with Presety" width="360" /> |
+
 ## Platforms
 
 - **`web/`** — Next.js (App Router, TypeScript, Tailwind CSS) client-side photo editor & preset studio *(implemented)*
