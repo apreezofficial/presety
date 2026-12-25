@@ -115,7 +115,7 @@ export function ToneCurveEditor({ curve, onChange }: ToneCurveEditorProps) {
               key={c.key}
               type="button"
               onClick={() => setChannel(c.key)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${
+              className={`px-2 py-1 pointer-coarse:py-2 rounded-lg text-[11px] font-medium transition-all ${
                 channel === c.key
                   ? "bg-[#222226] text-white shadow-sm"
                   : "text-zinc-500 hover:text-zinc-200"
@@ -144,7 +144,7 @@ export function ToneCurveEditor({ curve, onChange }: ToneCurveEditorProps) {
         </button>
       </div>
 
-      <div className="rounded-xl bg-[#0B0B0D] border border-white/[0.06] p-2.5">
+      <div className="max-lg:max-w-60 mx-auto rounded-xl bg-[#0B0B0D] border border-white/[0.06] p-2.5">
         <svg
           ref={svgRef}
           viewBox="0 0 200 200"
@@ -152,6 +152,7 @@ export function ToneCurveEditor({ curve, onChange }: ToneCurveEditorProps) {
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
         >
           {/* Grid */}
           {[50, 100, 150].map((v) => (
@@ -211,7 +212,7 @@ export function ToneCurveEditor({ curve, onChange }: ToneCurveEditorProps) {
           ))}
         </svg>
         <p className="text-[11px] text-zinc-500 mt-2 text-center">
-          Click to add point · Drag to shape · Double-click point to remove
+          Tap to add a point, double-tap to remove it
         </p>
       </div>
     </div>

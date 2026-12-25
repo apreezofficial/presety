@@ -30,42 +30,72 @@ body {
   overflow-x: hidden;
 }
 
-/* Precision Leica Darkroom range sliders */
+/* The input is taller than the visible track so it is easy to grab with a finger. */
 input[type="range"].presety-slider {
   -webkit-appearance: none;
   appearance: none;
+  display: block;
   width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+  --thumb: 14px;
+}
+
+@media (pointer: coarse) {
+  input[type="range"].presety-slider {
+    height: 32px;
+    --thumb: 22px;
+  }
+}
+
+input[type="range"].presety-slider::-webkit-slider-runnable-track {
   height: 3px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.12);
-  outline: none;
-  cursor: pointer;
+  background: var(--track);
+}
+
+input[type="range"].presety-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--track);
 }
 
 input[type="range"].presety-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 13px;
-  height: 13px;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((3px - var(--thumb)) / 2);
   border-radius: 9999px;
   background: #fafafa;
   border: 2px solid #f59e0b;
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
-  transition: transform 0.12s ease, background-color 0.12s ease;
-}
-
-input[type="range"].presety-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.18);
-  background: #ffffff;
 }
 
 input[type="range"].presety-slider::-moz-range-thumb {
-  width: 13px;
-  height: 13px;
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
   border-radius: 9999px;
   background: #fafafa;
   border: 2px solid #f59e0b;
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+
+input[type="range"].presety-slider:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Subtle darkroom scrollbars */

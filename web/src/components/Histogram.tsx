@@ -25,18 +25,10 @@ export function Histogram({ data }: HistogramProps) {
   const height = 66;
 
   return (
-    <div className="rounded-xl bg-[#161619] border border-white/[0.06] p-3">
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-[10px] font-mono font-medium uppercase tracking-widest text-zinc-500">
-          Histogram
-        </span>
-        <div className="flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-red-500/80" />
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" />
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-500/80" />
-        </div>
-      </div>
+    <div className="rounded-xl bg-[#161619] border border-white/[0.06] p-2">
       <svg
+        role="img"
+        aria-label="Histogram"
         viewBox={`0 0 ${width} ${height}`}
         className="w-full h-[64px] rounded-lg bg-[#0B0B0D] overflow-hidden"
         preserveAspectRatio="none"

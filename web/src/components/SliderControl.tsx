@@ -40,7 +40,7 @@ export function SliderControl({
       : `linear-gradient(to right, #F59E0B 0%, #F59E0B ${pct}%, rgba(255,255,255,0.12) ${pct}%, rgba(255,255,255,0.12) 100%)`;
 
   return (
-    <div className="space-y-1.5">
+    <div>
       <div className="flex items-center justify-between text-xs">
         <button
           type="button"
@@ -68,7 +68,8 @@ export function SliderControl({
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
-        style={{ background }}
+        aria-label={label}
+        style={{ "--track": background } as React.CSSProperties}
         className="presety-slider"
       />
     </div>

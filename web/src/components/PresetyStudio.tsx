@@ -31,6 +31,9 @@ import { SavePresetModal } from "./SavePresetModal";
 import { ExportModal } from "./ExportModal";
 import { GeneratePresetModal } from "./GeneratePresetModal";
 
+const SIDE_PANE =
+  "min-h-0 shrink-0 max-lg:h-[44dvh] landscape:max-lg:h-auto landscape:max-lg:w-[320px] lg:flex";
+
 const CUSTOM_PRESETS_KEY = "presety_custom_presets_v1";
 
 function downloadTextFile(content: string, filename: string, mime: string) {
@@ -137,8 +140,7 @@ export function PresetyStudio() {
       activePresetId: null,
       presetIntensity: 100,
     }));
-    notify("Reset all adjustments");
-  }, [updateActivePhoto, notify]);
+  }, [updateActivePhoto]);
 
   const handleUndo = useCallback(() => {
     if (!undoStack.length || !activePhoto) return;
@@ -195,13 +197,8 @@ export function PresetyStudio() {
       setActivePhotoId((curr) => curr ?? created[0].id);
       setUndoStack([]);
       setRedoStack([]);
-      notify(
-        created.length === 1
-          ? `Loaded ${created[0].name}`
-          : `Added ${created.length} photos to batch`
-      );
     },
-    [notify]
+    []
   );
 
   const handleLoadSample = useCallback(
@@ -226,9 +223,8 @@ export function PresetyStudio() {
       setActivePhotoId(item.id);
       setUndoStack([]);
       setRedoStack([]);
-      notify(`Loaded sample: ${labels[variant]}`);
     },
-    [notify]
+    []
   );
 
   const handleSelectPhoto = useCallback((id: string) => {
@@ -280,7 +276,7 @@ export function PresetyStudio() {
         presetIntensity: 100,
         adjustments: enhanced,
       }));
-      notify("Auto-enhanced tone, haze & color balance");
+      notify("Auto-enhanced");
     };
     img.src = activePhoto.url;
   }, [activePhoto, updateActivePhoto, notify]);
@@ -323,7 +319,7 @@ export function PresetyStudio() {
         },
       }))
     );
-    notify(`Synced current look to all ${photos.length} photos`);
+    notify(`Applied to all ${photos.length} photos`);
   }, [activePhoto, photos.length, notify]);
 
   const handleSaveCustomPreset = useCallback(
@@ -357,7 +353,7 @@ export function PresetyStudio() {
         (p) => ({ ...p, activePresetId: newPreset.id, presetIntensity: 100 }),
         false
       );
-      notify(`Saved custom preset "${newPreset.name}"`);
+      notify(`Saved "${newPreset.name}"`);
     },
     [activePhoto, customPresets, persistCustomPresets, updateActivePhoto, notify]
   );
@@ -366,7 +362,7 @@ export function PresetyStudio() {
     (preset: Preset) => {
       persistCustomPresets([preset, ...customPresets]);
       handleSelectPreset(preset);
-      notify(`Generated & saved "${preset.name}"`);
+      notify(`Saved "${preset.name}"`);
     },
     [customPresets, handleSelectPreset, notify, persistCustomPresets]
   );
@@ -374,7 +370,7 @@ export function PresetyStudio() {
   const handleDeleteCustomPreset = useCallback(
     (id: string) => {
       persistCustomPresets(customPresets.filter((p) => p.id !== id));
-      notify("Deleted custom preset");
+      notify("Preset deleted");
     },
     [customPresets, persistCustomPresets, notify]
   );
@@ -402,7 +398,7 @@ export function PresetyStudio() {
       const cube = exportAdjustmentsToCubeLUT(preset.name, fullAdj, 17);
       const slug = preset.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
       downloadTextFile(cube, `${slug}.cube`, "text/plain;charset=utf-8");
-      notify(`Exported ${preset.name}.cube (3D LUT)`);
+      notify(`Exported ${preset.name}.cube`);
     },
     [notify]
   );
@@ -430,7 +426,7 @@ export function PresetyStudio() {
           if (activePhoto) {
             handleSelectPreset(lutPreset);
           }
-          notify(`Imported .cube LUT "${lut.name}"`);
+          notify(`Imported "${lut.name}"`);
           return;
         }
 
@@ -469,21 +465,16 @@ export function PresetyStudio() {
   );
 
   return (
-    <div className="h-screen flex flex-col bg-[#09090B] text-[#F4F4F5] overflow-hidden">
+    <div className="h-dvh flex flex-col bg-[#09090B] text-[#F4F4F5] overflow-hidden">
       {/* Top Darkroom Bar */}
-      <header className="h-14 shrink-0 px-4 border-b border-white/[0.07] bg-[#0E0E10] flex items-center justify-between gap-3">
+      <header className="h-14 landscape:max-lg:h-12 shrink-0 px-4 border-b border-white/[0.07] bg-[#0E0E10] flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <div className="w-7 h-7 rounded-full bg-[#E53935] flex items-center justify-center shadow-[0_0_16px_rgba(229,57,53,0.4)]">
             <span className="w-2 h-2 rounded-full bg-white/90" />
           </div>
-          <div className="leading-none flex items-center gap-2">
-            <span className="text-sm font-bold tracking-tight text-white">
-              presety
-            </span>
-            <span className="text-[10px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#161619] border border-white/[0.07] text-zinc-400">
-              darkroom
-            </span>
-          </div>
+          <span className="text-sm font-bold tracking-tight text-white">
+            presety
+          </span>
         </div>
 
         {/* Center Undo/Redo */}
@@ -493,7 +484,7 @@ export function PresetyStudio() {
             disabled={!undoStack.length}
             onClick={handleUndo}
             title="Undo (⌘Z)"
-            className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/[0.06] disabled:opacity-30 transition-colors cursor-pointer"
+            className="p-2 pointer-coarse:p-3 rounded-xl text-zinc-400 hover:text-white hover:bg-white/[0.06] disabled:opacity-30 transition-colors cursor-pointer"
           >
             <Undo2 className="w-4 h-4" />
           </button>
@@ -502,7 +493,7 @@ export function PresetyStudio() {
             disabled={!redoStack.length}
             onClick={handleRedo}
             title="Redo (⌘⇧Z)"
-            className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/[0.06] disabled:opacity-30 transition-colors cursor-pointer"
+            className="p-2 pointer-coarse:p-3 rounded-xl text-zinc-400 hover:text-white hover:bg-white/[0.06] disabled:opacity-30 transition-colors cursor-pointer"
           >
             <Redo2 className="w-4 h-4" />
           </button>
@@ -531,12 +522,13 @@ export function PresetyStudio() {
         </div>
       </header>
 
-      {/* Main 3-Pane Desktop / Tabbed Mobile Workspace */}
-      <div className="flex-1 flex min-h-0 overflow-hidden">
+      {/* Three panes on desktop. Below that, the photo stays visible with one panel
+          under it, or beside it in landscape. */}
+      <div className="flex-1 flex flex-col landscape:flex-row lg:flex-row min-h-0 overflow-hidden">
         <div
           className={`${
-            mobilePane === "presets" ? "flex w-full" : "hidden"
-          } lg:flex lg:w-auto min-h-0`}
+            activePhoto && mobilePane === "presets" ? "flex" : "hidden"
+          } ${SIDE_PANE}`}
         >
           <PresetPanel
             presets={allPresets}
@@ -556,12 +548,9 @@ export function PresetyStudio() {
           />
         </div>
 
-        <div
-          className={`${
-            mobilePane === "canvas" ? "flex" : "hidden"
-          } lg:flex flex-1 min-w-0 min-h-0`}
-        >
+        <div className="flex flex-1 min-w-0 min-h-0 max-lg:order-first">
           <CanvasStage
+            panelOpen={mobilePane !== "canvas"}
             photos={photos}
             activePhoto={activePhoto}
             onSelectPhoto={handleSelectPhoto}
@@ -575,8 +564,8 @@ export function PresetyStudio() {
 
         <div
           className={`${
-            mobilePane === "adjust" ? "flex w-full" : "hidden"
-          } lg:flex lg:w-auto min-h-0`}
+            activePhoto && mobilePane === "adjust" ? "flex" : "hidden"
+          } ${SIDE_PANE}`}
         >
           <AdjustmentPanel
             adjustments={activePhoto?.adjustments ?? createDefaultAdjustments()}
@@ -589,11 +578,12 @@ export function PresetyStudio() {
       </div>
 
       {/* Mobile Bottom Tab Bar */}
-      <nav className="lg:hidden shrink-0 h-14 border-t border-white/[0.07] bg-[#0E0E10] grid grid-cols-3">
+      {activePhoto && (
+      <nav className="lg:hidden shrink-0 h-14 landscape:h-11 border-t border-white/[0.07] bg-[#0E0E10] grid grid-cols-3">
         {(
           [
             { key: "presets", label: "Presets", icon: Sparkles },
-            { key: "canvas", label: "Canvas", icon: ImageIcon },
+            { key: "canvas", label: "Photo", icon: ImageIcon },
             { key: "adjust", label: "Adjust", icon: SlidersHorizontal },
           ] as const
         ).map(({ key, label, icon: Icon }) => (
@@ -601,7 +591,7 @@ export function PresetyStudio() {
             key={key}
             type="button"
             onClick={() => setMobilePane(key)}
-            className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+            className={`flex flex-col landscape:flex-row items-center justify-center gap-0.5 landscape:gap-2 text-[11px] font-medium ${
               mobilePane === key ? "text-[#F59E0B]" : "text-zinc-500"
             }`}
           >
@@ -610,6 +600,7 @@ export function PresetyStudio() {
           </button>
         ))}
       </nav>
+      )}
 
       {/* Modals */}
       <GeneratePresetModal
@@ -635,7 +626,7 @@ export function PresetyStudio() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-18 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#161619] border border-[#F59E0B]/40 text-zinc-100 text-xs font-medium shadow-2xl">
+        <div className="fixed top-16 lg:top-auto lg:bottom-6 left-1/2 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#161619] border border-[#F59E0B]/40 text-zinc-100 text-xs font-medium shadow-2xl">
           {toast}
         </div>
       )}

@@ -64,26 +64,20 @@ export function SavePresetModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-2xl bg-[#111114] border border-white/10 p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex overflow-y-auto p-4">
+      <div className="m-auto w-full max-w-md rounded-2xl bg-[#111114] border border-white/10 p-4 sm:p-6 shadow-2xl">
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-2">
             <span className="w-8 h-8 rounded-lg bg-[#F59E0B]/15 text-[#F59E0B] flex items-center justify-center">
               <Sparkles className="w-4 h-4" />
             </span>
-            <div>
-              <h2 className="text-base font-bold text-white">
-                Save Custom Preset
-              </h2>
-              <p className="text-xs text-zinc-400">
-                Stored locally · Exportable as JSON or .cube LUT
-              </p>
-            </div>
+            <h2 className="text-base font-bold text-white">Save preset</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 cursor-pointer"
+            aria-label="Close"
+            className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -92,7 +86,7 @@ export function SavePresetModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
             <label className="text-xs font-medium text-zinc-300">
-              Preset Name
+              Name
             </label>
             <input
               type="text"
@@ -100,8 +94,8 @@ export function SavePresetModal({
               autoFocus
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Kyoto Midnight, Warm Film 01"
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#161619] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-[#F59E0B]"
+              placeholder="Warm Film 01"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#161619] border border-white/10 text-sm pointer-coarse:text-base text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-[#F59E0B]"
             />
           </div>
 
@@ -115,7 +109,7 @@ export function SavePresetModal({
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 pointer-coarse:py-2.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                     category === cat
                       ? "bg-[#F59E0B] text-[#09090B] font-semibold"
                       : "bg-[#161619] border border-white/[0.06] text-zinc-400 hover:text-white"
@@ -129,7 +123,7 @@ export function SavePresetModal({
 
           <div className="space-y-1.5">
             <label className="text-xs font-medium text-zinc-300">
-              Swatch Theme
+              Color
             </label>
             <div className="flex items-center gap-2">
               {ACCENT_THEMES.map((pair, idx) => (
@@ -158,8 +152,7 @@ export function SavePresetModal({
               type="text"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Best for golden hour portraits..."
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#161619] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-[#F59E0B]"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-[#161619] border border-white/10 text-sm pointer-coarse:text-base text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-[#F59E0B]"
             />
           </div>
 
@@ -175,7 +168,7 @@ export function SavePresetModal({
               type="submit"
               className="px-5 py-2.5 rounded-lg bg-[#F59E0B] text-[#09090B] text-xs font-bold hover:bg-[#FBBF24] transition-colors cursor-pointer"
             >
-              Save Preset
+              Save
             </button>
           </div>
         </form>

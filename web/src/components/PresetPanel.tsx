@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
-  Check,
   Download,
   FileCode2,
   Plus,
@@ -136,10 +135,8 @@ export function PresetPanel({
     return matchCat && matchQuery;
   });
 
-  const customCount = presets.filter((p) => p.isCustom).length;
-
   return (
-    <aside className="w-full lg:w-[296px] xl:w-[316px] shrink-0 bg-[#0E0E10] border-r border-white/[0.07] flex flex-col min-h-0">
+    <aside className="w-full lg:w-[280px] xl:w-[316px] shrink-0 bg-[#0E0E10] max-lg:border-t lg:border-r landscape:max-lg:border-t-0 landscape:max-lg:border-l border-white/[0.07] flex flex-col min-h-0">
       <input
         ref={importInputRef}
         type="file"
@@ -154,97 +151,67 @@ export function PresetPanel({
         }}
       />
 
-      {/* Leica Darkroom Precision Control Deck (zero distracting bright boxes) */}
-      <div className="p-3.5 border-b border-white/[0.07]">
-        <div className="rounded-xl bg-[#161619] border border-white/[0.07] p-3.5 space-y-2.5">
-          <div className="flex items-center justify-between">
-            <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
-              Preset Deck
-            </p>
-            <p className="text-[11px] font-mono text-zinc-400">
-              {presets.length} looks · {customCount} custom
-            </p>
-          </div>
-
-          <button
-            type="button"
-            disabled={disabled}
-            onClick={onOpenGenerateModal}
-            className="w-full py-2.5 px-3 rounded-lg bg-[#F59E0B] text-[#09090B] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-[#FBBF24] disabled:opacity-35 transition-colors cursor-pointer"
-          >
-            <Wand2 className="w-3.5 h-3.5" />
-            Generate Preset for Photo
-          </button>
-
-          <div className="grid grid-cols-3 gap-1.5">
-            <button
-              type="button"
-              disabled={disabled}
-              onClick={onAutoEnhance}
-              className="py-1.5 px-2 rounded-lg bg-[#0E0E10] border border-white/[0.08] text-zinc-200 text-[11px] font-medium flex items-center justify-center gap-1 hover:bg-[#1E1E22] hover:text-white disabled:opacity-35 transition-colors cursor-pointer"
-              title="One-click auto balance exposure, haze & white balance"
-            >
-              Auto
-            </button>
-            <button
-              type="button"
-              disabled={disabled}
-              onClick={onOpenSaveModal}
-              className="py-1.5 px-2 rounded-lg bg-[#0E0E10] border border-white/[0.08] text-zinc-200 text-[11px] font-medium flex items-center justify-center gap-1 hover:bg-[#1E1E22] hover:text-white disabled:opacity-35 transition-colors cursor-pointer"
-            >
-              <Plus className="w-3 h-3 text-[#F59E0B]" />
-              Save
-            </button>
-            <button
-              type="button"
-              onClick={() => importInputRef.current?.click()}
-              className="py-1.5 px-2 rounded-lg bg-[#0E0E10] border border-white/[0.08] text-zinc-200 text-[11px] font-medium flex items-center justify-center gap-1 hover:bg-[#1E1E22] hover:text-white transition-colors cursor-pointer"
-              title="Import .json preset or .cube 3D LUT"
-            >
-              <Upload className="w-3 h-3" />
-              Import
-            </button>
-          </div>
-        </div>
+      <div className="shrink-0 p-3 grid grid-cols-4 lg:grid-cols-3 landscape:max-lg:grid-cols-2 gap-1.5">
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={onOpenGenerateModal}
+          className="lg:col-span-3 py-2 pointer-coarse:py-2.5 px-2 rounded-lg bg-[#F59E0B] text-[#09090B] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-[#FBBF24] disabled:opacity-35 transition-colors cursor-pointer"
+        >
+          <Wand2 className="w-3.5 h-3.5 max-sm:hidden" />
+          Generate
+        </button>
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={onAutoEnhance}
+          className="py-2 pointer-coarse:py-2.5 px-2 rounded-lg bg-[#161619] border border-white/[0.08] text-zinc-200 text-xs font-medium flex items-center justify-center gap-1 hover:bg-[#1E1E22] hover:text-white disabled:opacity-35 transition-colors cursor-pointer"
+          title="Balance exposure and color"
+        >
+          Auto
+        </button>
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={onOpenSaveModal}
+          className="py-2 pointer-coarse:py-2.5 px-2 rounded-lg bg-[#161619] border border-white/[0.08] text-zinc-200 text-xs font-medium flex items-center justify-center gap-1 hover:bg-[#1E1E22] hover:text-white disabled:opacity-35 transition-colors cursor-pointer"
+        >
+          <Plus className="w-3 h-3 text-[#F59E0B]" />
+          Save
+        </button>
+        <button
+          type="button"
+          onClick={() => importInputRef.current?.click()}
+          className="py-2 pointer-coarse:py-2.5 px-2 rounded-lg bg-[#161619] border border-white/[0.08] text-zinc-200 text-xs font-medium flex items-center justify-center gap-1 hover:bg-[#1E1E22] hover:text-white transition-colors cursor-pointer"
+          title="Import a .json preset or .cube LUT"
+        >
+          <Upload className="w-3 h-3" />
+          Import
+        </button>
       </div>
 
-      {/* Search & category filter */}
-      <div className="px-3.5 pt-3 pb-2.5 space-y-2.5 border-b border-white/[0.07]">
-        <div className="relative">
-          <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search presets..."
-            className="w-full pl-8 pr-3 py-2 rounded-lg bg-[#161619] border border-white/[0.07] text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-[#F59E0B]"
-          />
-        </div>
-
-        <div className="flex items-center flex-wrap gap-x-3 gap-y-1.5 pb-0.5">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategory(cat)}
-              className={`text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                category === cat
-                  ? "text-[#F59E0B] font-semibold"
-                  : "text-zinc-500 hover:text-zinc-300"
-              }`}
-            >
-              {cat}
-              {cat === "Custom" && customCount > 0 ? ` (${customCount})` : ""}
-            </button>
-          ))}
-        </div>
+      <div className="shrink-0 flex lg:flex-wrap gap-x-1 px-2 pb-1.5 overflow-x-auto no-scrollbar border-b border-white/[0.07]">
+        {CATEGORIES.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            onClick={() => setCategory(cat)}
+            className={`px-1.5 py-1 pointer-coarse:py-2.5 text-xs whitespace-nowrap transition-colors cursor-pointer ${
+              category === cat
+                ? "text-[#F59E0B] font-semibold"
+                : "text-zinc-400 font-medium hover:text-zinc-200"
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
       </div>
 
       {/* Active Preset Intensity */}
       {activePresetId && !disabled && (
-        <div className="px-4 py-3 border-b border-white/[0.07] bg-[#121215]">
+        <div className="px-4 pt-2.5 pb-1 border-b border-white/[0.07] bg-[#121215]">
           <SliderControl
-            label="Preset Intensity"
+            label="Intensity"
             value={presetIntensity}
             min={0}
             max={100}
@@ -256,7 +223,19 @@ export function PresetPanel({
       )}
 
       {/* Preset Grid with Live Photo Thumbnails */}
-      <div className="flex-1 overflow-y-auto p-3.5">
+      <div className="flex-1 min-h-0 overflow-y-auto px-3 pb-3">
+        <div className="lg:sticky top-0 z-10 bg-[#0E0E10] py-3">
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search presets..."
+              className="w-full pl-8 pr-3 py-2 rounded-lg bg-[#161619] border border-white/[0.07] text-xs pointer-coarse:text-base text-white placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-[#F59E0B]"
+            />
+          </div>
+        </div>
         {filtered.length === 0 ? (
           <div className="text-center py-10 px-4">
             <p className="text-xs font-medium text-zinc-300 mb-1">
@@ -266,12 +245,12 @@ export function PresetPanel({
             </p>
             <p className="text-[11px] text-zinc-500">
               {category === "Custom"
-                ? "Tweak any sliders and click Save Look to build your own library."
-                : "Try another category or search term."}
+                ? "Adjust a photo, then tap Save."
+                : "Try another category or search."}
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-3 sm:grid-cols-5 landscape:max-lg:grid-cols-2 lg:grid-cols-2 gap-2.5">
             {filtered.map((preset) => {
               const isActive = preset.id === activePresetId;
               const thumbUrl = thumbs[preset.id];
@@ -306,14 +285,14 @@ export function PresetPanel({
                       />
                     )}
 
-                    {isActive && (
-                      <span className="absolute top-1.5 left-1.5 w-5 h-5 rounded-full bg-[#F59E0B] text-[#09090B] flex items-center justify-center shadow-md">
-                        <Check className="w-3 h-3 stroke-[2.5]" />
-                      </span>
-                    )}
-
-                    {/* Quick hover actions (Export JSON / .cube LUT / Delete custom) */}
-                    <div className="absolute top-1.5 right-1.5 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    {/* Shown on hover, and on the selected preset for touch screens */}
+                    <div
+                      className={`absolute top-1.5 right-1.5 flex items-center gap-1 transition-opacity ${
+                        isActive
+                          ? ""
+                          : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto"
+                      }`}
+                    >
                       <button
                         type="button"
                         onClick={(e) => {
@@ -321,7 +300,7 @@ export function PresetPanel({
                           onExportPresetJson(preset);
                         }}
                         title="Export preset (.json)"
-                        className="p-1 rounded-lg bg-black/75 text-zinc-200 hover:text-white"
+                        className="p-1.5 pointer-coarse:p-2 rounded-lg bg-black/75 text-zinc-200 hover:text-white"
                       >
                         <FileCode2 className="w-3 h-3" />
                       </button>
@@ -332,7 +311,7 @@ export function PresetPanel({
                           onExportPresetCube(preset);
                         }}
                         title="Export 3D LUT (.cube)"
-                        className="p-1 rounded-md bg-black/80 text-zinc-200 hover:text-[#F59E0B]"
+                        className="p-1.5 pointer-coarse:p-2 rounded-lg bg-black/75 text-zinc-200 hover:text-[#F59E0B]"
                       >
                         <Download className="w-3 h-3" />
                       </button>
@@ -344,7 +323,7 @@ export function PresetPanel({
                             onDeleteCustomPreset(preset.id);
                           }}
                           title="Delete custom preset"
-                          className="p-1 rounded-lg bg-black/75 text-zinc-200 hover:text-red-400"
+                          className="p-1.5 pointer-coarse:p-2 rounded-lg bg-black/75 text-zinc-200 hover:text-red-400"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>
@@ -354,11 +333,12 @@ export function PresetPanel({
 
                   {/* Card caption */}
                   <div className="px-2.5 py-2">
-                    <p className="text-xs font-semibold text-white truncate">
+                    <p
+                      className={`text-xs font-medium truncate ${
+                        isActive ? "text-[#FBBF24]" : "text-white"
+                      }`}
+                    >
                       {preset.name}
-                    </p>
-                    <p className="text-[10px] text-zinc-400">
-                      {preset.isCustom ? "Custom" : preset.category}
                     </p>
                   </div>
                 </div>

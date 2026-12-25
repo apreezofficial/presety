@@ -7,7 +7,6 @@ import {
   ImagePlus,
   Layers,
   Maximize2,
-  Sparkles,
   Trash2,
   Upload,
 } from "lucide-react";
@@ -15,6 +14,8 @@ import { PhotoItem } from "@/types/editor";
 import { HistogramData, computeHistogram, renderToCanvas } from "@/lib/imageEngine";
 
 interface CanvasStageProps {
+  /** On small screens an open panel needs the room the filmstrip would take. */
+  panelOpen: boolean;
   photos: PhotoItem[];
   activePhoto: PhotoItem | null;
   onSelectPhoto: (id: string) => void;
@@ -26,6 +27,7 @@ interface CanvasStageProps {
 }
 
 export function CanvasStage({
+  panelOpen,
   photos,
   activePhoto,
   onSelectPhoto,
@@ -115,7 +117,7 @@ export function CanvasStage({
 
   return (
     <div
-      className="flex-1 flex flex-col min-w-0 min-h-0 bg-[#09090B] relative"
+      className="@container flex-1 flex flex-col min-w-0 min-h-0 bg-[#09090B] relative"
       onDragOver={(e) => {
         e.preventDefault();
         setDragOver(true);
@@ -144,33 +146,30 @@ export function CanvasStage({
             <Upload className="w-7 h-7 text-[#F59E0B]" />
           </div>
           <p className="text-lg font-semibold text-white">
-            Drop images to open in Presety
-          </p>
-          <p className="text-xs text-zinc-400">
-            Supports batch import · 100% local processing
+            Drop to open
           </p>
         </div>
       )}
 
       {/* Top floating stage toolbar */}
       {activePhoto && (
-        <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.07] bg-[#0E0E10]/90 backdrop-blur-sm">
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 landscape:max-lg:py-1.5 border-b border-white/[0.07] bg-[#0E0E10]/90 backdrop-blur-sm">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-xs font-medium text-zinc-200 truncate max-w-[200px]">
+            <span className="text-xs font-medium text-zinc-200 truncate min-w-0">
               {activePhoto.name}
             </span>
             {renderDims && (
-              <span className="text-[11px] font-mono text-zinc-500 px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06]">
+              <span className="hidden @lg:inline whitespace-nowrap text-[11px] font-mono text-zinc-500 px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06]">
                 {renderDims.w} × {renderDims.h}
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => setCompareMode((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 pointer-coarse:py-2.5 landscape:max-lg:py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 compareMode
                   ? "bg-[#F59E0B] text-[#09090B] font-semibold"
                   : "bg-[#161619] border border-white/[0.07] text-zinc-300 hover:text-white hover:bg-[#1E1E22]"
@@ -185,7 +184,9 @@ export function CanvasStage({
               onPointerDown={() => setPeekingOriginal(true)}
               onPointerUp={() => setPeekingOriginal(false)}
               onPointerLeave={() => setPeekingOriginal(false)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all select-none cursor-pointer ${
+              onPointerCancel={() => setPeekingOriginal(false)}
+              onContextMenu={(e) => e.preventDefault()}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 pointer-coarse:py-2.5 landscape:max-lg:py-1.5 rounded-lg text-xs font-medium transition-all select-none touch-none cursor-pointer ${
                 peekingOriginal
                   ? "bg-[#F4F4F5] text-[#09090B] font-semibold"
                   : "bg-[#161619] border border-white/[0.07] text-zinc-300 hover:text-white hover:bg-[#1E1E22]"
@@ -199,7 +200,7 @@ export function CanvasStage({
             <button
               type="button"
               onClick={() => setZoom100((z) => !z)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 pointer-coarse:py-2.5 landscape:max-lg:py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 zoom100
                   ? "bg-[#1E1E22] text-white ring-1 ring-[#F59E0B]"
                   : "bg-[#161619] border border-white/[0.07] text-zinc-300 hover:text-white hover:bg-[#1E1E22]"
@@ -214,58 +215,38 @@ export function CanvasStage({
       )}
 
       {/* Main Viewport */}
-      <div className="flex-1 flex items-center justify-center p-5 overflow-auto relative min-h-0">
+      <div className="flex-1 flex p-3 sm:p-5 overflow-auto relative min-h-0 [container-type:size]">
         {!activePhoto ? (
-          /* Leica Darkroom viewfinder empty state */
-          <div className="max-w-lg w-full space-y-4">
-            <div className="rounded-2xl bg-[#111114] border border-white/[0.08] p-7 shadow-2xl relative overflow-hidden">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="w-2 h-2 rounded-full bg-[#E53935]" />
-                <p className="text-[11px] font-mono uppercase tracking-widest text-zinc-500">
-                  Local Darkroom · 100% Private
-                </p>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white leading-tight mb-2">
-                Edit once. Build presets forever.
-              </h1>
-              <p className="text-sm text-zinc-400 mb-6 leading-relaxed">
-                Drop your photos to generate photo-calibrated presets, grade
-                with HSL &amp; tone curves, and export full-res batches or{" "}
-                <code className="font-mono text-zinc-200">.cube</code> LUTs.
-              </p>
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="w-full py-3.5 px-5 rounded-xl bg-[#F59E0B] text-[#09090B] font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#FBBF24] transition-colors cursor-pointer"
-              >
-                <ImagePlus className="w-4 h-4" />
-                Open Photos (Batch Supported)
-              </button>
-            </div>
-
-            <div className="rounded-xl bg-[#111114] border border-white/[0.07] p-4">
-              <div className="flex items-center gap-2 text-xs font-medium text-zinc-400 mb-3">
-                <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
-                Or load a test frame
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {(
-                  [
-                    { id: "alpine", label: "Alpine Dusk" },
-                    { id: "studio", label: "Warm Studio" },
-                    { id: "neon", label: "Neon Night" },
-                  ] as const
-                ).map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => onLoadSample(s.id)}
-                    className="py-2.5 px-3 rounded-lg bg-[#161619] border border-white/[0.06] hover:border-white/20 hover:bg-[#1E1E22] text-xs font-medium text-zinc-200 transition-colors cursor-pointer"
-                  >
-                    {s.label}
-                  </button>
-                ))}
-              </div>
+          <div className="m-auto max-w-sm w-full text-center">
+            <h1 className="text-xl font-semibold tracking-tight text-white mb-5">
+              Edit your photos
+            </h1>
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="w-full py-3.5 px-5 rounded-xl bg-[#F59E0B] text-[#09090B] font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#FBBF24] transition-colors cursor-pointer"
+            >
+              <ImagePlus className="w-4 h-4" />
+              Open photos
+            </button>
+            <p className="text-xs text-zinc-400 mt-6 mb-2.5">Or try a sample</p>
+            <div className="grid grid-cols-3 gap-2">
+              {(
+                [
+                  { id: "alpine", label: "Alpine" },
+                  { id: "studio", label: "Studio" },
+                  { id: "neon", label: "Neon" },
+                ] as const
+              ).map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => onLoadSample(s.id)}
+                  className="py-3 rounded-lg bg-[#161619] border border-white/[0.06] hover:border-white/20 hover:bg-[#1E1E22] text-xs font-medium text-zinc-200 transition-colors cursor-pointer"
+                >
+                  {s.label}
+                </button>
+              ))}
             </div>
           </div>
         ) : (
@@ -274,9 +255,7 @@ export function CanvasStage({
             onPointerMove={handleSplitPointerMove}
             onPointerUp={() => setDraggingSplit(false)}
             onPointerLeave={() => setDraggingSplit(false)}
-            className={`relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/[0.08] select-none ${
-              zoom100 ? "" : "max-w-full max-h-full"
-            }`}
+            className="relative m-auto shrink-0 rounded-lg overflow-hidden shadow-2xl ring-1 ring-white/[0.08] select-none"
           >
             {/* Edited output canvas */}
             <canvas
@@ -284,7 +263,7 @@ export function CanvasStage({
               className={`block ${
                 zoom100
                   ? "max-w-none"
-                  : "max-w-full max-h-[calc(100vh-230px)] w-auto h-auto object-contain"
+                  : "max-w-[100cqw] max-h-[100cqh] w-auto h-auto"
               }`}
             />
 
@@ -317,7 +296,7 @@ export function CanvasStage({
                       e.pointerId
                     );
                   }}
-                  className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#09090B] text-white shadow-xl flex items-center justify-center cursor-ew-resize ring-2 ring-[#F59E0B]"
+                  className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 touch-none rounded-full bg-[#09090B] text-white shadow-xl flex items-center justify-center cursor-ew-resize ring-2 ring-[#F59E0B]"
                 >
                   <Columns2 className="w-4 h-4" />
                 </div>
@@ -341,7 +320,10 @@ export function CanvasStage({
 
       {/* Bottom Batch Filmstrip */}
       {photos.length > 0 && (
-        <div className="border-t border-white/[0.07] bg-[#0E0E10] px-4 py-2.5 flex items-center gap-3">
+        <div
+          className={`border-t border-white/[0.07] bg-[#0E0E10] px-4 py-2.5 landscape:max-lg:py-1.5 items-center gap-3 lg:flex ${
+            panelOpen ? "hidden" : "flex"
+          }`}>
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
@@ -360,7 +342,7 @@ export function CanvasStage({
                 title="Copy current adjustments & preset to all photos in batch"
               >
                 <Layers className="w-3.5 h-3.5" />
-                Sync All ({photos.length})
+                Apply to all
               </button>
             )}
           </div>
@@ -391,7 +373,11 @@ export function CanvasStage({
                       onRemovePhoto(photo.id);
                     }}
                     title="Remove photo"
-                    className="absolute top-1 right-1 w-4 h-4 rounded-full bg-black/75 text-zinc-200 hover:text-red-400 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity"
+                    className={`absolute top-1 right-1 w-5 h-5 pointer-coarse:w-6 pointer-coarse:h-6 rounded-full bg-black/75 text-zinc-200 hover:text-red-400 ${
+                      isActive
+                        ? ""
+                        : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto"
+                    } flex items-center justify-center transition-opacity`}
                   >
                     <Trash2 className="w-2.5 h-2.5" />
                   </button>
